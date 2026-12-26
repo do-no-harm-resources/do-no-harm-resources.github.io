@@ -49,20 +49,15 @@
       </div>
       <div class="links">
         {{ range $foundations }}
-        <details class="branch">
-          <summary>{{ .title }}</summary>
-          <div>
-            <ul class="children">
-              {{ range .sections }}
-                <li><a href="#{{ .id }}">{{ .title }}</a></li>
-              {{ end }}
-            </ul>
-          </div>
-        </details>
+          <h2>{{ .title }}</h2>
+          <ul class="children">
+            <li><a class="overview" href="#{{ .id }}">View all foundations</a></li>
+            {{ range .sections }}
+              <li><a href="#{{ .id }}">{{ .title }}</a></li>
+            {{ end }}
+          </ul>
         {{ end }}
-        <details class="branch"{{ if not $foundations }} open{{ end }}>
-          <summary>Resources by Demographic</summary>
-          <div>
+        <h2>Resources by Demographic</h2>
         {{ range $groups }}
           {{ if $multi }}<a class="parent" href="#{{ .id }}">{{ .title }}</a>{{ end }}
           <ul {{ if $multi }}class="children" aria-label="{{ .title }}"{{ end }}>
@@ -71,8 +66,6 @@
             {{ end }}
           </ul>
         {{ end }}
-          </div>
-        </details>
       </div>
       <div class="panel-art" aria-hidden="true">
         <img src="{{ $art.RelPermalink }}" alt="" width="1920" height="640">

@@ -44,21 +44,12 @@ button:focus-visible, nav a:focus-visible { outline-offset: -4px }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 var(--inset); padding: 1.4rem 0 1rem; border-bottom: 1px solid #ccd6d5 }
 .panel-head strong { font: 700 clamp(1.23rem,5vw,1.68rem)/1.15 Calibri,Arial,sans-serif }
 .links { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem var(--inset) 3rem }
-.branch + .branch { margin-top: .85rem }
-.branch > summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 1rem; background: #e6f1f5; border: 1px solid #c6dce4; border-radius: .7rem; color: #193e50; text-decoration: none; font-size: 1.12rem; line-height: 1.25; font-weight: 700 }
-.branch > summary::-webkit-details-marker { display: none }
-.branch > summary:hover { background: #d8eaf1 }
-.branch > summary::after { content: ""; flex: none; width: .48rem; height: .48rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .25s ease }
-.branch[open] > summary::after { transform: rotate(225deg) }
-.branch > div { min-height: 0; overflow: hidden; padding-inline: .9rem }
-.branch > div > :first-child { margin-top: .5rem }
-@supports selector(details::details-content) {
-  .branch::details-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease, content-visibility .32s allow-discrete }
-  .branch[open]::details-content { grid-template-rows: 1fr }
-}
+.links h2 { font-size: 1.35rem; line-height: 1.2; margin: .3rem 0 .65rem; color: #193e50 }
+.links h2:not(:first-child) { border-top: 1px solid #ccd6d5; padding-top: 1.4rem }
+.links .overview { font-weight: 700; text-decoration: underline; text-underline-offset: .2em }
 .links ul { list-style: none; margin: 0; padding: 0 }
 .links a { position: relative; display: block; padding: .65rem .25rem; color: #405968; text-decoration: none; line-height: 1.45 }
-.links .parent { padding: .65rem 0; font: 700 1.24rem/1.25 Calibri,Arial,sans-serif; color: #193e50 }
+.links .parent { padding: .65rem 0; font: 700 1.13rem/1.25 Calibri,Arial,sans-serif; color: #193e50 }
 .links .children { margin: .1rem 0 1.25rem .55rem; border-left: 1px solid #ccd6d5 }
 .children a { padding-left: 1.35rem; font-size: 1rem }
 .links a:hover, .links a[aria-current] { color: #912731; text-decoration: underline; text-underline-offset: .22em }
@@ -105,7 +96,6 @@ summary { color: #075c83; cursor: pointer; font-weight: 600; text-decoration: un
   .hero p { font-size: clamp(1rem,4.4vw,1.35rem); max-width: 18em }
 }
 @media (prefers-reduced-motion: reduce) {
-  .branch::details-content, .branch > summary::after { transition: none }
   html { scroll-behavior: auto }
   #topics, .tab, .tab span::before, .tab span::after { transition: none }
 }
