@@ -69,8 +69,8 @@
       <div class="links">
         {{ range $foundations }}
           <h2>{{ .title }}</h2>
-          <ul class="children">
-            <li><a class="overview" href="#{{ .id }}">View all foundations</a></li>
+          <a class="parent" href="#{{ .id }}">{{ .menuTitle | default .title }}</a>
+          <ul class="children" aria-label="{{ .title }}">
             {{ range .sections }}
               <li><a href="#{{ .id }}">{{ .title }}</a></li>
             {{ end }}
@@ -123,6 +123,7 @@
       <div class="community" id="{{ .id }}">
       {{ if $multi }}<h2 class="community-title">{{ .title }}</h2>{{ end }}
       {{ range .sections }}
+      {{ range .aliases }}<span id="{{ . }}" aria-hidden="true"></span>{{ end }}
       <section id="{{ .id }}" aria-labelledby="{{ .id }}-title">
         {{ if $multi }}<h3 class="subheading" id="{{ .id }}-title">{{ .title }}</h3>
         {{ else }}<h2 id="{{ .id }}-title">{{ .title }}</h2>{{ end }}

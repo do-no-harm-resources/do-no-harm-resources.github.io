@@ -46,7 +46,6 @@ button:focus-visible, nav a:focus-visible { outline-offset: -4px }
 .links { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem var(--inset) 3rem }
 .links h2 { font-size: 1.35rem; line-height: 1.2; margin: .3rem 0 .65rem; color: #193e50 }
 .links h2:not(:first-child) { border-top: 1px solid #ccd6d5; padding-top: 1.4rem }
-.links .overview { font-weight: 700; text-decoration: underline; text-underline-offset: .2em }
 .links ul { list-style: none; margin: 0; padding: 0 }
 .links a { position: relative; display: block; padding: .65rem .25rem; color: #405968; text-decoration: none; line-height: 1.45 }
 .links .parent { padding: .65rem 0; font: 700 1.13rem/1.25 Calibri,Arial,sans-serif; color: #193e50 }
