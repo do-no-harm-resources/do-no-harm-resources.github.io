@@ -123,6 +123,12 @@
       highlightSection();
     </script>
     <div class="wrap examples" id="examples">
+      {{ with .Params.question }}
+      <p class="guiding-question">
+        <strong>{{ .lead }}</strong>
+        <em>{{ .followup }}</em>
+      </p>
+      {{ end }}
       {{ range $published }}
       {{ $multi := or $multi (eq .id "foundations") }}
       <div class="community" id="{{ .id }}">
