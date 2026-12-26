@@ -40,6 +40,25 @@
         <span aria-hidden="true">☰</span> Browse resources
       </button>
     </div>
+    {{ $catalog := hugo.Data.catalog | default dict | jsonify | resources.FromString "catalog.json" | fingerprint }}
+    {{ $search := resources.Get "search.js" | fingerprint }}
+    <div class="search-slot" hidden>
+      <button id="find" aria-haspopup="dialog" aria-controls="library" aria-label="Search resources">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+        <span>Search resources</span>
+      </button>
+    </div>
+    <dialog id="library" aria-labelledby="search-title" data-catalog="{{ $catalog.RelPermalink }}" data-base="{{ site.Home.RelPermalink }}">
+      <div class="search-head">
+        <h2 id="search-title">Search resources</h2>
+        <form method="dialog"><button aria-label="Close search">×</button></form>
+      </div>
+      <input type="search" aria-label="Search by title, tag or text" placeholder="Title, tag or article text" autocomplete="off" spellcheck="false" autofocus>
+      <div class="filters"></div>
+      <div class="matches" role="status"></div>
+      <div class="results"></div>
+    </dialog>
+    <script defer src="{{ $search.RelPermalink }}"></script>
     <button class="tab" popovertarget="topics" popovertargetaction="toggle" aria-label="Open resource menu" title="Open resource menu">
       <span aria-hidden="true"></span>
     </button>
@@ -86,7 +105,7 @@
           if (event.newState === 'closed') tab.focus({preventScroll: true});
         });
         document.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && panel.matches(':popover-open')) panel.hidePopover();
+          if (event.key === 'Escape' && !document.querySelector('#library').open && panel.matches(':popover-open')) panel.hidePopover();
         });
       }
       function highlightSection() {
@@ -122,9 +141,15 @@
             {{ else if .readings }}
             <div class="prompt">
               {{ range .readings }}
-                {{ $source := index hugo.Data.resources .source }}
+                {{ $source := index hugo.Data.catalog .source }}
                 {{ if not $source }}{{ errorf "Unknown resource %s" .source }}{{ end }}
-                <a href="{{ $source.url }}">{{ $source.title }} (external)</a>
+                {{ if $source.file }}
+                  <a href="{{ $source.file | relURL }}">{{ $source.title }} (PDF)</a>
+                {{ else }}
+                  <a href="{{ $source.url }}">{{ $source.title }} (external)</a>
+                {{ end }}
+                {{ with $source.access }}<p>{{ . }}</p>{{ end }}
+                {{ with $source.attribution }}<p>{{ . }}</p>{{ end }}
                 {{ with .note }}<p>{{ . }}</p>{{ end }}
               {{ end }}
             </div>

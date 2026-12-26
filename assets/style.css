@@ -99,3 +99,31 @@ summary { color: #075c83; cursor: pointer; font-weight: 600; text-decoration: un
   html { scroll-behavior: auto }
   #topics, .tab, .tab span::before, .tab span::after { transition: none }
 }
+
+.search-slot { text-align: center; padding-top: 1.2rem; height: 4.35rem }
+#find { display: inline-flex; align-items: center; gap: .6rem; padding: .72rem 1.15rem; border-radius: 2rem; background: white; color: #193e50; border: 1px solid #9bbac9 }
+#find span { font: 700 1.08rem Calibri,Arial,sans-serif }
+#find.floating { position: fixed; z-index: 2; left: 1rem; bottom: max(1rem,env(safe-area-inset-bottom)); padding: .92rem; color: white; background: #385665; box-shadow: 0 3px 14px #102f4538 }
+#find.floating span { display: none }
+#find:hover { color: white; background: #193e50 }
+
+#library { background: #fcfbf7; color: #193e50; padding: clamp(1rem,3vw,1.75rem); border: 0; border-radius: 1rem; width: min(39rem,94vw); height: min(43rem,85dvh); box-shadow: 0 12px 60px #102f4540 }
+#library[open] { display: flex; flex-direction: column; gap: .8rem }
+#library::backdrop { background: #102f4566 }
+body:has(#library[open]) { overflow: hidden }
+.search-head { display:flex; align-items:center; justify-content:space-between }
+.search-head h2 { font-size: 1.6rem; margin:0 }
+.search-head button { font-size: 1.8rem; width: 44px; height:44px }
+#library input { width:100%; min-height: 3rem; border:1px solid #678899; border-radius:.55rem; font:inherit; padding:.6rem .85rem; color:inherit }
+.filters,.tags { display:flex; gap:.4rem; flex-wrap:wrap }
+.filters { max-height: 16dvh; overflow:auto; flex-shrink:0 }
+.filters:empty {display:none}
+.filters button,.tags button { background:#deeff8; font-size:1rem; border-radius:1.1rem; padding:.35rem .75rem; overflow-wrap:anywhere }
+.filters button:hover,.tags button:hover { background:#c2dfed }
+#library button:focus-visible { outline-offset:-3px }
+.matches { font-size:1rem; color:#405968 }
+.results { overflow:auto; overscroll-behavior:contain; flex:1; min-height:4rem; overflow-wrap:anywhere }
+.results > * { display:block; border-top:1px solid #ccd6d5; padding:.9rem .3rem }
+.results a,.results > a { font-weight:bold; color:#075c83; text-underline-offset:.18em }
+.results small {display:block; margin-top:.3rem}
+.tags { margin-top:.6rem }
