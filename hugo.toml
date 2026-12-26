@@ -1,5 +1,5 @@
 baseURL = "https://do-no-harm-resources.github.io/"
-title = "First, Do No Harm: Empathy & Compassion in Healthcare Intensive"
+title = "First Do No Harm: Ethics & Compassion in Healthcare"
 languageCode = "en-US"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 publishDir = "docs"

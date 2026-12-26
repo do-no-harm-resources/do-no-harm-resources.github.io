@@ -1,0 +1,23 @@
+id: women
+title: Women — barriers to care
+weight: 30
+published: true
+sections:
+  - id: women-lorem
+    title: Lorem ipsum dolor
+    topics:
+      - title: Lorem ipsum dolor sit amet?
+        text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        summary: Consectetur adipiscing elit
+        note: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      - title: Ut enim ad minim veniam
+        text: Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.
+        summary: Aliquip ex ea commodo
+        note: Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+  - id: women-amet
+    title: Sit amet elit
+    topics:
+      - title: Duis aute irure dolor
+        text: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        summary: Consectetur adipiscing elit
+        note: Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.

@@ -1,3 +1,13 @@
+{{- $groups := where (sort (index hugo.Data .Params.collection) "weight") "published" true -}}
+{{- if not $groups }}{{ errorf "No published communities in %s" .Params.collection }}{{ end -}}
+{{- $multi := gt (len $groups) 1 -}}
+{{- $ids := slice "topics" "examples" -}}
+{{- range $groups -}}
+  {{- range (slice . | append .sections) -}}
+    {{- if or (not .id) (in $ids .id) }}{{ errorf "Missing or duplicate index anchor for %s" .title }}{{ end -}}
+    {{- $ids = $ids | append .id -}}
+  {{- end -}}
+{{- end -}}
 <!doctype html>
 <html lang="en">
 <head>
@@ -28,33 +38,40 @@
         <span aria-hidden="true">☰</span> Browse by community
       </button>
     </div>
-    <button class="tab" popovertarget="topics" popovertargetaction="show" aria-label="Open community index" title="Open community index">
-      <span aria-hidden="true">☰</span>
+    <button class="tab" popovertarget="topics" popovertargetaction="toggle" aria-label="Open community index" title="Open community index">
+      <span aria-hidden="true"></span>
     </button>
     <nav id="topics" popover="manual" aria-label="Community index">
       <div class="panel-head">
         <strong>Community index</strong>
-        <button popovertarget="topics" popovertargetaction="hide" aria-label="Close community index" autofocus>×</button>
       </div>
       <div class="links">
-        {{ range .Params.sections }}
-          <a href="#{{ .id }}">{{ .title }}</a>
+        {{ range $groups }}
+          {{ if $multi }}<a class="parent" href="#{{ .id }}">{{ .title }}</a>{{ end }}
+          <ul {{ if $multi }}class="children" aria-label="{{ .title }}"{{ end }}>
+            {{ range .sections }}
+              <li><a href="#{{ .id }}">{{ .title }}</a></li>
+            {{ end }}
+          </ul>
         {{ end }}
+      </div>
+      <div class="panel-art" aria-hidden="true">
+        <img src="{{ $art.RelPermalink }}" alt="" width="1920" height="640">
+        <span>{{ .Title }}</span>
       </div>
     </nav>
     <script>
       const panel = document.getElementById('topics');
       if (panel.showPopover) {
-        let opener;
+        const tab = document.querySelector('.tab');
         panel.addEventListener('beforetoggle', event => {
-          if (event.newState === 'open') opener = event.source || document.activeElement;
+          const open = event.newState === 'open';
+          tab.classList.toggle('open', open);
+          tab.title = open ? 'Close community index' : 'Open community index';
+          tab.setAttribute('aria-label', tab.title);
         });
         panel.addEventListener('toggle', event => {
-          if (event.newState === 'closed') {
-            const target = opener?.getBoundingClientRect().top >= 0 &&
-              opener.getBoundingClientRect().bottom <= innerHeight ? opener : document.querySelector('.tab');
-            target.focus({preventScroll: true});
-          }
+          if (event.newState === 'closed') tab.focus({preventScroll: true});
         });
         document.addEventListener('keydown', event => {
           if (event.key === 'Escape' && panel.matches(':popover-open')) panel.hidePopover();
@@ -70,24 +87,41 @@
       highlightSection();
     </script>
     <div class="wrap examples" id="examples">
-      {{ range .Params.sections }}
+      {{ range $groups }}
+      <div class="community" id="{{ .id }}">
+      {{ if $multi }}<h2 class="community-title">{{ .title }}</h2>{{ end }}
+      {{ range .sections }}
       <section id="{{ .id }}" aria-labelledby="{{ .id }}-title">
-        <div class="row">
-          <h2 id="{{ .id }}-title">{{ .title }}</h2>
-
-        </div>
+        {{ if $multi }}<h3 class="subheading" id="{{ .id }}-title">{{ .title }}</h3>
+        {{ else }}<h2 id="{{ .id }}-title">{{ .title }}</h2>{{ end }}
         <div class="grid">
-          {{ range .cards }}
+          {{ range .topics }}
           <article>
-            <div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+            <div>
+              {{ if $multi }}<h4>{{ .title }}</h4>{{ else }}<h3>{{ .title }}</h3>{{ end }}
+              <p>{{ .text }}</p>
+            </div>
+            {{ if .summary }}
             <details class="prompt">
               <summary>{{ .summary }}</summary>
               <p>{{ .note }}</p>
             </details>
+            {{ else if .readings }}
+            <div class="prompt">
+              {{ range .readings }}
+                {{ $source := index hugo.Data.resources .source }}
+                {{ if not $source }}{{ errorf "Unknown resource %s" .source }}{{ end }}
+                <a href="{{ $source.url }}">{{ $source.title }} (external)</a>
+                {{ with .note }}<p>{{ . }}</p>{{ end }}
+              {{ end }}
+            </div>
+            {{ else if .prompt }}<div class="prompt">{{ .prompt }}</div>{{ end }}
           </article>
           {{ end }}
         </div>
       </section>
+      {{ end }}
+      </div>
       {{ end }}
     </div>
   </main>
