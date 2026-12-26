@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }}</title>
+  <title>{{ .Params.label }} | {{ site.Title }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
   <meta name="robots" content="noindex">
   {{ $style := resources.Get "style.css" | minify | fingerprint }}
@@ -20,6 +20,7 @@
       <div class="wrap">
         <h1>{{ .Title }}</h1>
         <p>{{ .Params.subtitle }}</p>
+        <div class="resource-label">{{ .Params.label }}</div>
       </div>
     </div>
     <div class="menu-bar">
