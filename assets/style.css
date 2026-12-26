@@ -119,6 +119,15 @@ body:has(#library[open]) { overflow: hidden }
 .filters:empty {display:none}
 .filters button,.tags button { background:#deeff8; font-size:1rem; border-radius:1.1rem; padding:.35rem .75rem; overflow-wrap:anywhere }
 .filters button:hover,.tags button:hover { background:#c2dfed }
+.tag-head { display:flex; align-items:center; justify-content:space-between; gap:.4rem; font-weight:700 }
+.tag-head button { text-decoration:underline; color:#075c83; padding:.3rem; font-size:1rem }
+#library button[aria-pressed=true] { background:#193e50; color:white }
+#library button[aria-pressed=true]::before { content:"✓ " }
+.filters small { width:100%; color:#405968 }
+@media (max-height: 580px) {
+  #library[open] { gap:.4rem; height:94dvh; overflow:auto }
+  .results { min-height:8rem }
+}
 #library button:focus-visible { outline-offset:-3px }
 .matches { font-size:1rem; color:#405968 }
 .results { overflow:auto; overscroll-behavior:contain; flex:1; min-height:4rem; overflow-wrap:anywhere }

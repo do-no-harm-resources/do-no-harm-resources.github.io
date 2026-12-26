@@ -53,8 +53,13 @@
         <h2 id="search-title">Search resources</h2>
         <form method="dialog"><button aria-label="Close search">×</button></form>
       </div>
-      <input type="search" aria-label="Search by title, tag or text" placeholder="Title, tag or article text" autocomplete="off" spellcheck="false" autofocus>
-      <div class="filters"></div>
+      <input id="article-query" type="search" aria-label="Search by title, tag or text" placeholder="Title, tag or article text" autocomplete="off" spellcheck="false" autofocus>
+      <div class="tag-head">
+        <label for="tag-query">Match all selected tags</label>
+        <button type="button" hidden>Clear tags</button>
+      </div>
+      <input id="tag-query" type="search" placeholder="Find a tag" autocomplete="off" spellcheck="false" disabled>
+      <div class="filters" role="group" aria-label="Filter by tag"></div>
       <div class="matches" role="status"></div>
       <div class="results"></div>
     </dialog>

@@ -3,7 +3,9 @@
   if (!dialog.showModal) return;
   const slot = document.querySelector('.search-slot');
   const trigger = slot.querySelector('button');
-  const input = dialog.querySelector('input');
+  const input = dialog.querySelector('#article-query');
+  const tagInput = dialog.querySelector('#tag-query');
+  const clear = dialog.querySelector('.tag-head button');
   const filters = dialog.querySelector('.filters');
   const status = dialog.querySelector('.matches');
   const results = dialog.querySelector('.results');
@@ -13,24 +15,58 @@
     element.textContent = text;
     return element;
   };
-  let records, tags, selected = '', loading = false;
+  let records, tags, loading = false;
+  const selected = new Set();
   slot.hidden = false;
   const position = () => trigger.classList.toggle('floating', slot.getBoundingClientRect().bottom <= 0);
   position();
   window.addEventListener('scroll', position, {passive: true});
   window.addEventListener('resize', position);
 
-  function tagButton(label, active = false) {
-    const button = node('button', active ? label + ' ×' : label);
-    button.setAttribute('aria-label', (active ? 'Remove tag ' : 'Filter by ') + label);
+  function tagButton(label) {
+    const key = normalize(label);
+    const button = node('button', label);
+    button.setAttribute('aria-pressed', selected.has(key));
     button.onclick = () => {
-      selected = active ? '' : normalize(label);
-      if (!active) input.value = '';
+      if (selected.has(key)) selected.delete(key);
+      else selected.add(key);
+      renderTags(key);
       render();
-      input.focus();
     };
     return button;
   }
+
+  function renderTags(focusKey) {
+    const query = normalize(tagInput.value.trim());
+    clear.hidden = !selected.size;
+    clear.textContent = 'Clear tags (' + selected.size + ')';
+    filters.replaceChildren();
+    let focusTarget, matches = 0;
+    for (const key of selected) {
+      const button = tagButton(tags.get(key));
+      if (key === focusKey) focusTarget = button;
+      filters.append(button);
+    }
+    for (const [key, label] of tags) {
+      if (!key.includes(query)) continue;
+      matches++;
+      if (selected.has(key)) continue;
+      const button = tagButton(label);
+      if (key === focusKey) focusTarget = button;
+      filters.append(button);
+    }
+    if (!matches) filters.append(node('small', tags.size ? 'No matching tags.' : 'Tags will appear as resources are added.'));
+    filters.scrollTop = 0;
+    if (focusKey) (focusTarget || tagInput).focus();
+  }
+
+  clear.onclick = () => {
+    selected.clear();
+    tagInput.value = '';
+    renderTags();
+    render();
+    tagInput.focus();
+  };
 
   function render() {
     if (!records) return;
@@ -38,17 +74,10 @@
     const terms = query.split(/\s+/).filter(Boolean);
     results.replaceChildren();
     results.scrollTop = 0;
-    filters.replaceChildren();
-    if (selected) filters.append(tagButton(tags.get(selected), true));
-    else {
-      const suggestions = [...tags].filter(([key]) => key.includes(query))
-        .sort(([a], [b]) => Number(b.startsWith(query)) - Number(a.startsWith(query)) || a.localeCompare(b));
-      for (const [,label] of suggestions.slice(0, 8)) filters.append(tagButton(label));
-    }
-
+    const required = [...selected];
     const hits = [];
     for (const item of records) {
-      if (selected && !item.keywords.includes(selected)) continue;
+      if (!required.every(key => item.keywords.includes(key))) continue;
       let score = 0, page = -1, offset = 0, matches = true;
       for (const term of terms) {
         if (item.titleKey.includes(term)) score += 8;
@@ -64,7 +93,8 @@
       if (matches) hits.push({item, page, offset, score});
     }
     hits.sort((a,b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
-    status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No matches. Try fewer words or clear a tag.';
+    status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results')
+      : selected.size ? 'No matches. Try removing one or more tags.' : 'No matches. Try fewer words.';
     if (!records.length) {
       status.textContent = 'The collection is in progress. Browse matching sections below.';
       for (const section of document.querySelectorAll('.community')) {
@@ -92,7 +122,7 @@
       if (item.attribution) entry.append(node('small', item.attribution));
       const chips = node('div', '');
       chips.className = 'tags';
-      for (const label of item.tags) chips.append(tagButton(label, normalize(label) === selected));
+      for (const label of item.tags) chips.append(tagButton(label));
       entry.append(chips);
       results.append(entry);
     }
@@ -115,10 +145,14 @@
           meta: normalize([item.creator,item.year,item.summary,item.format].join(' ')),
           text: (item.pages || []).map(normalize)};
       });
+      tags = new Map([...tags].sort(([a], [b]) => a.localeCompare(b)));
+      tagInput.disabled = !tags.size;
+      renderTags();
       render();
     } catch {
       status.textContent = 'Could not load the library. Close search and reopen to retry.';
     } finally { loading = false; }
   };
   input.addEventListener('input', render);
+  tagInput.addEventListener('input', () => renderTags());
 })();
