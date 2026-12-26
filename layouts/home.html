@@ -38,12 +38,12 @@
         <span aria-hidden="true">☰</span> Browse by community
       </button>
     </div>
-    <button class="tab" popovertarget="topics" popovertargetaction="toggle" aria-label="Open community index" title="Open community index">
+    <button class="tab" popovertarget="topics" popovertargetaction="toggle" aria-label="Open community menu" title="Open community menu">
       <span aria-hidden="true"></span>
     </button>
-    <nav id="topics" popover="manual" aria-label="Community index">
+    <nav id="topics" popover="manual" aria-label="Browse by community">
       <div class="panel-head">
-        <strong>Community index</strong>
+        <strong>Browse by community</strong>
       </div>
       <div class="links">
         {{ range $groups }}
@@ -67,7 +67,7 @@
         panel.addEventListener('beforetoggle', event => {
           const open = event.newState === 'open';
           tab.classList.toggle('open', open);
-          tab.title = open ? 'Close community index' : 'Open community index';
+          tab.title = open ? 'Close community menu' : 'Open community menu';
           tab.setAttribute('aria-label', tab.title);
         });
         panel.addEventListener('toggle', event => {

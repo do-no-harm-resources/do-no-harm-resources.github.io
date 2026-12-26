@@ -29,7 +29,7 @@ button span { font: 1.3rem/1.2 system-ui }
 .tab span::after { transform: translateY(.38rem) }
 .tab:is(.open, :has(+ #topics:popover-open)) span::before { transform: rotate(45deg) scaleX(.58) }
 .tab:is(.open, :has(+ #topics:popover-open)) span::after { transform: rotate(-45deg) scaleX(.58) }
-.panel-art { position: relative; flex: none; container-type: inline-size }
+.panel-art { position: relative; flex: none; container-type: inline-size; margin: .75rem 1rem max(1rem,env(safe-area-inset-bottom)); border: 1px solid #385665; border-radius: .5rem; overflow: hidden }
 .panel-art img { width: 100%; height: auto; display: block }
 .panel-art span { position: absolute; top: 21%; left: 6%; font: 700 5.2cqw/1.2 Calibri,Arial,sans-serif; color: #102f45 }
 @media (max-height: 30rem) {
@@ -42,7 +42,7 @@ button span { font: 1.3rem/1.2 system-ui }
 button:focus-visible, nav a:focus-visible { outline-offset: -4px }
 #topics { --inset: clamp(1.25rem, 4vw, 2rem); padding: 0; border: none; background: #fcfbf7; color: #193e50 }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 var(--inset); padding: 1.4rem 0 1rem; border-bottom: 1px solid #ccd6d5 }
-.panel-head strong { font: 700 clamp(1.45rem,5vw,1.85rem)/1.15 Calibri,Arial,sans-serif }
+.panel-head strong { font: 700 clamp(1.23rem,5vw,1.68rem)/1.15 Calibri,Arial,sans-serif }
 .links { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem var(--inset) 3rem }
 .links ul { list-style: none; margin: 0; padding: 0 }
 .links a { position: relative; display: block; padding: .65rem .25rem; color: #405968; text-decoration: none; line-height: 1.45 }
