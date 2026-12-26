@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  {{ $style := resources.Get "style.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+</head>
+<body>
+  <a class="skip" href="#topics">Skip to topics</a>
+  <header class="wrap">
+    <span>Festival of Excellence</span>
+    <span>Southern Utah University &nbsp; / &nbsp; Student research project</span>
+    <abbr title="Southern Utah University">SUU</abbr>
+  </header>
+  <main>
+    <div class="hero">
+      {{ $art := (resources.Get "cedar.png").Resize "1920x webp q88" }}
+      <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="" fetchpriority="high">
+      <div class="wrap">
+        <strong>A guide for pre-health students</strong>
+        <h1>Barriers to LGBTQIA+ <br>in healthcare</h1>
+        <p>{{ .Description }}</p>
+      </div>
+    </div>
+    <nav id="topics" aria-label="Topics">
+      <div class="wrap">
+        {{ range .Params.sections }}<a href="#{{ .id }}">{{ .title }} <span aria-hidden="true">↓</span></a>{{ end }}
+      </div>
+    </nav>
+    <div class="wrap">
+      {{ range .Params.sections }}
+      <section id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+        <div class="row">
+          <h2 id="{{ .id }}-title">{{ .title }}</h2>
+          <a href="#topics">Back to topics <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="grid">
+          {{ range .topics }}
+          <article>
+            <div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+            <div class="prompt"><strong>At the table</strong><p>{{ .prompt }}</p></div>
+          </article>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </div>
+  </main>
+  <footer class="wrap">{{ .Content }}</footer>
+</body>
+</html>

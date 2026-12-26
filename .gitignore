@@ -1,0 +1,15 @@
+# Local mockups, review copies and temporary files
+/tmp/
+/output/
+
+# Hugo build products
+/public/
+/resources/_gen/
+/.hugo_build.lock
+
+# Local configuration and private working materials
+/.env
+/.env.*
+/private/
+Thumbs.db
+.DS_Store

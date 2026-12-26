@@ -1,0 +1,5 @@
+baseURL = "https://inclusive-health-resources.github.io/"
+title = "Barriers to LGBTQIA+ in healthcare"
+languageCode = "en-US"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
+publishDir = "docs"
