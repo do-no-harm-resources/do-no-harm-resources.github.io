@@ -10,30 +10,70 @@
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 </head>
 <body>
-  <a class="skip" href="#topics">Skip to topics</a>
+  <a class="skip" href="#examples">Skip to content</a>
   <header class="wrap"><span>{{ .Params.credit }}</span></header>
   <main>
     {{ $art := (resources.Get "cedar.png").Resize "1920x webp q88" }}
-    <div class="hero">
+    {{ $sky := $art.Crop "640x400 TopLeft" }}
+    <div class="hero" style="--sky: url('{{ $sky.RelPermalink }}')">
       <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="">
       <div class="wrap">
         <h1>{{ .Title }}</h1>
         <p>{{ .Params.subtitle }}</p>
       </div>
     </div>
-    <nav id="topics" aria-label="Topics">
-      <div class="wrap">
+    <div class="menu-bar">
+      <button popovertarget="topics" popovertargetaction="show">
+        <span aria-hidden="true">☰</span> Browse by community
+      </button>
+    </div>
+    <button class="tab" popovertarget="topics" popovertargetaction="show" aria-label="Open community index" title="Open community index">
+      <span aria-hidden="true">☰</span>
+    </button>
+    <nav id="topics" popover="manual" aria-label="Community index">
+      <div class="panel-head">
+        <strong>Community index</strong>
+        <button popovertarget="topics" popovertargetaction="hide" aria-label="Close community index" autofocus>×</button>
+      </div>
+      <div class="links">
         {{ range .Params.sections }}
-          <a href="#{{ .id }}">{{ .title }} <span aria-hidden="true">↓</span></a>
+          <a href="#{{ .id }}">{{ .title }}</a>
         {{ end }}
       </div>
     </nav>
-    <div class="wrap examples">
+    <script>
+      const panel = document.getElementById('topics');
+      if (panel.showPopover) {
+        let opener;
+        panel.addEventListener('beforetoggle', event => {
+          if (event.newState === 'open') opener = event.source || document.activeElement;
+        });
+        panel.addEventListener('toggle', event => {
+          if (event.newState === 'closed') {
+            const target = opener?.getBoundingClientRect().top >= 0 &&
+              opener.getBoundingClientRect().bottom <= innerHeight ? opener : document.querySelector('.tab');
+            target.focus({preventScroll: true});
+          }
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && panel.matches(':popover-open')) panel.hidePopover();
+        });
+      }
+      function highlightSection() {
+        for (const link of panel.querySelectorAll('a')) {
+          if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+      window.addEventListener('hashchange', highlightSection);
+      highlightSection();
+    </script>
+    <div class="wrap examples" id="examples">
       {{ range .Params.sections }}
       <section id="{{ .id }}" aria-labelledby="{{ .id }}-title">
         <div class="row">
           <h2 id="{{ .id }}-title">{{ .title }}</h2>
-          <a href="#topics">Back to topics <span aria-hidden="true">↑</span></a>
+
         </div>
         <div class="grid">
           {{ range .cards }}
