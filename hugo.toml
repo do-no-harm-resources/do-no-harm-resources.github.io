@@ -1,5 +1,5 @@
 baseURL = "https://inclusive-health-resources.github.io/"
-title = "Barriers to LGBTQIA+ in healthcare"
+title = "First, Do No Harm: Empathy & Compassion in Healthcare Intensive"
 languageCode = "en-US"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 publishDir = "docs"
