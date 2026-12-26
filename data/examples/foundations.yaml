@@ -1,0 +1,33 @@
+id: foundations
+title: Foundations of Ethics and Compassionate Healthcare
+weight: 1
+published: true
+sections:
+  - id: medical-ethics
+    title: Medical Ethics
+    topics:
+      - title: Lorem ipsum dolor
+        text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        summary: Aliquip ex ea commodo
+        note: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+  - id: professional-responsibility
+    title: Professional Responsibility
+    topics:
+      - title: Ut enim ad minim
+        text: Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        summary: Consectetur adipiscing elit
+        note: Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+  - id: trauma-informed-care
+    title: Trauma-Informed Care
+    topics:
+      - title: Sed ut perspiciatis
+        text: Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
+        summary: Nemo enim ipsam
+        note: Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.
+  - id: historical-perspectives
+    title: Historical Perspectives
+    topics:
+      - title: Quis autem vel eum
+        text: Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.
+        summary: Voluptate velit esse
+        note: Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.

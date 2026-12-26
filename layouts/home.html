@@ -1,8 +1,10 @@
-{{- $groups := where (sort (index hugo.Data .Params.collection) "weight") "published" true -}}
+{{- $published := where (sort (index hugo.Data .Params.collection) "weight") "published" true -}}
+{{- $foundations := where $published "id" "foundations" -}}
+{{- $groups := where $published "id" "ne" "foundations" -}}
 {{- if not $groups }}{{ errorf "No published communities in %s" .Params.collection }}{{ end -}}
 {{- $multi := gt (len $groups) 1 -}}
 {{- $ids := slice "topics" "examples" -}}
-{{- range $groups -}}
+{{- range $published -}}
   {{- range (slice . | append .sections) -}}
     {{- if or (not .id) (in $ids .id) }}{{ errorf "Missing or duplicate index anchor for %s" .title }}{{ end -}}
     {{- $ids = $ids | append .id -}}
@@ -35,17 +37,32 @@
     </div>
     <div class="menu-bar">
       <button popovertarget="topics" popovertargetaction="show">
-        <span aria-hidden="true">☰</span> Browse by community
+        <span aria-hidden="true">☰</span> Browse resources
       </button>
     </div>
-    <button class="tab" popovertarget="topics" popovertargetaction="toggle" aria-label="Open community menu" title="Open community menu">
+    <button class="tab" popovertarget="topics" popovertargetaction="toggle" aria-label="Open resource menu" title="Open resource menu">
       <span aria-hidden="true"></span>
     </button>
-    <nav id="topics" popover="manual" aria-label="Browse by community">
+    <nav id="topics" popover="manual" aria-label="Browse resources">
       <div class="panel-head">
-        <strong>Browse by community</strong>
+        <strong>Browse resources</strong>
       </div>
       <div class="links">
+        {{ range $foundations }}
+        <details class="branch">
+          <summary>{{ .title }}</summary>
+          <div>
+            <ul class="children">
+              {{ range .sections }}
+                <li><a href="#{{ .id }}">{{ .title }}</a></li>
+              {{ end }}
+            </ul>
+          </div>
+        </details>
+        {{ end }}
+        <details class="branch"{{ if not $foundations }} open{{ end }}>
+          <summary>Resources by Demographic</summary>
+          <div>
         {{ range $groups }}
           {{ if $multi }}<a class="parent" href="#{{ .id }}">{{ .title }}</a>{{ end }}
           <ul {{ if $multi }}class="children" aria-label="{{ .title }}"{{ end }}>
@@ -54,6 +71,8 @@
             {{ end }}
           </ul>
         {{ end }}
+          </div>
+        </details>
       </div>
       <div class="panel-art" aria-hidden="true">
         <img src="{{ $art.RelPermalink }}" alt="" width="1920" height="640">
@@ -67,7 +86,7 @@
         panel.addEventListener('beforetoggle', event => {
           const open = event.newState === 'open';
           tab.classList.toggle('open', open);
-          tab.title = open ? 'Close community menu' : 'Open community menu';
+          tab.title = open ? 'Close resource menu' : 'Open resource menu';
           tab.setAttribute('aria-label', tab.title);
         });
         panel.addEventListener('toggle', event => {
@@ -87,7 +106,8 @@
       highlightSection();
     </script>
     <div class="wrap examples" id="examples">
-      {{ range $groups }}
+      {{ range $published }}
+      {{ $multi := or $multi (eq .id "foundations") }}
       <div class="community" id="{{ .id }}">
       {{ if $multi }}<h2 class="community-title">{{ .title }}</h2>{{ end }}
       {{ range .sections }}
