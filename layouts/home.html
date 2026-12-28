@@ -123,16 +123,11 @@
       highlightSection();
     </script>
     <div class="wrap examples" id="examples">
-      {{ with .Params.question }}
-      <p class="guiding-question">
-        <strong>{{ .lead }}</strong>
-        <em>{{ .followup }}</em>
-      </p>
-      {{ end }}
       {{ range $published }}
       {{ $multi := or $multi (eq .id "foundations") }}
       <div class="community" id="{{ .id }}">
       {{ if $multi }}<h2 class="community-title">{{ .title }}</h2>{{ end }}
+      {{ with .question }}<p class="guiding-question"><strong>{{ . }}</strong></p>{{ end }}
       {{ range .sections }}
       {{ range .aliases }}<span id="{{ . }}" aria-hidden="true"></span>{{ end }}
       <section id="{{ .id }}" aria-labelledby="{{ .id }}-title">

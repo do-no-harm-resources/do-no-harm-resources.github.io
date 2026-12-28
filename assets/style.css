@@ -73,7 +73,6 @@ button:focus-visible, nav a:focus-visible { outline-offset: -4px }
   text-wrap: balance;
 }
 .guiding-question strong { display: block; font-size: clamp(1.35rem, 2.35vw, 1.9rem); line-height: 1.2 }
-.guiding-question em { display: block; margin-top: .65rem; font-size: clamp(1.08rem, 1.6vw, 1.3rem); color: #405968 }
 section { padding-top: 2.7rem }
 h2 { margin-bottom: 1.4rem; font-size: clamp(1.65rem,3vw,2.2rem) }
 .grid, article { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem }
